@@ -1,6 +1,6 @@
 The main settings for Bermuda are configured in Home Assistant, "Settings", "Devices & Services", "Bermuda", "Configure":
 
-![Configuration Screen](/img/screenshots/configuration.png)
+![Configuration Screen](../img/screenshots/configuration.png)
 
 - `Max Radius` is used by the `device_tracker` and `Area` sensors to limit how far away a device can be while still
   considered to be in that location. For `device_tracker` purposes (this is the `Home`/`Away` sensor you can attach to a
