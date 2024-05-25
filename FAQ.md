@@ -1,25 +1,29 @@
-## FAQ
+## Can I track my Phone or Watch?
 
-### Can I track my phone?
+- Yes! Both Android and iOS devices (iPhone, iPad) are supported. iWatch and Samsung
+  watches are also reported as working.
+  The key is to configure the built-in [Private BLE Device](https://www.home-assistant.io/integrations/private_ble_device/)
+  core integration. Once you have a device paired with Private BLE it should
+  automatically appear in Bermuda. Apple devices are pretty chatty, so at that
+  point they should be trackable. For Androids you might need to configure
+  the iBeacon transmitter in the HA Companion app.
 
-- Yes! Both Android and iOS devices (iPhone, iPad) are supported. iWatch should
-  also work, providing you can get them showing up in the
-  [Private BLE Device](https://www.home-assistant.io/integrations/private_ble_device/)
-  core integration.
+## What about iBeacons?
 
-- Android: you have the option of using IRK (Private BLE Device) or iBeacon support
-  via the HA Companion app.
+Yes! iBeacons are natively supported by Bermuda. You do not need to install
+the core iBeacon integration.
 
-- Bermuda's iBeacon support is rather simplistic and opinionated, reflecting the
-  author somewhat.
+- Bermuda's iBeacon support is rather simplistic and opinionated, somewhat
+  reflecting the author.
   - To create a sensor for iBeacons, choose them in the `Configure` dialog where
-    you can pick them from a drop-down, searchable list.
+    you can pick them from a drop-down, searchable list. iBeacons will appear
+    near the top of the list.
   - You'll probably want to rename the device and sensors to something sensible.
   - Bermuda considers every UUID/Major/Minor version to uniquely identify a given
     iBeacon. That means the MAC address can change, or you can have multiple beacons
     transmitting the same uuid/major/minor and they'll all be one single device - but
     don't do that though, IMO it's silly.
-  - If your beacon sends multiple uuid's or changes it's major or minor version,
+  - If your beacon sends multiple uuid's or changes its major or minor version,
     they will show up as different "devices" that you can create sensors for. This
     might be good if you have one device that sends multiple IDs for some reason,
     or terrible if you have a device that tries to pack information into the major
@@ -29,7 +33,7 @@
     though, and I think the iBeacon integration suffers because of its trying to
     support those cases.
 
-### Why do my bluetooth devices have only the address and no name?
+## Why do my bluetooth devices have only the address and no name?
 
 - You can simply rename your entities if you like.
 
@@ -56,12 +60,12 @@
 - Also, when you first restart homeassistant after loading the integration it may
   take a minute or so for the system to collect the names of the devices it sees.
 
-### Isn't mmWave better?
+## Isn't mmWave better?
 
 - mmWave is definitely _faster_, but it will only tell you "someone" has entered
   a space, while Bermuda can tell you _who_ (or what) is in a space.
 
-### What about PIR / Infrared?
+## What about PIR / Infrared?
 
 - PIR is also likely faster than bluetooth, but again it only tells you that
   someone / something is present, but doesn't tell you who/what.
@@ -77,7 +81,7 @@ So how does that help?
   and/or you can exclude certain automations, for example don't trigger a light from
   an IR sensor if it knows it's just your cat, say.
 
-### How quickly does it react?
+## How quickly does it react?
 
 - There are three main factors.
   - How often your beacon transmits advertisements. Most are less than 2 seconds.
@@ -97,7 +101,7 @@ So how does that help?
 - So if your beacon transmits every second, it might take up to two seconds for Bermuda to come up with a new distance measurement, assuming no packets were lost. Which happens a lot.
 - Due to the noise inherent in RSSI measurements, we do a lot of filtering on the values. The upshot of this is that measurements that read "closer" come through a lot faster because they're more reliable / more likely to be accurate, while readings of an increasing distance will be tracked a lot slower because most of them are signals that were weakened by noise, reflections, dog bodies etc. So asserting that something is _in_ an area is authorative and quick, while asserting that something is _leaving_ or not in an area carries less confidence and higher latency.
 
-### How is the distance calculated?
+## How is the distance calculated?
 
 - Currently, we use the relatively simple equation:
   `distance = 10 ** ((ref_power - rssi) / (10 * attenuation))`
@@ -119,10 +123,10 @@ So how does that help?
 
 - See [How do I choose values for Attenuation and Ref_power](#how-do-i-choose-values-for-attenuation-and-ref_power) for instructions on calibration.
 
-### How do the settings work?
+## How do the settings work?
  See [Settings](Settings.md) for the explanation of each setting in detail.
 
-### How do I choose values for Attenuation and Ref_Power?
+## How do I choose values for Attenuation and Ref_Power?
 
 - Soon you'll be able to set this per-device to account for variations in circuits, antennas and cases, but
   currently there are only the global defaults to fiddle with. Check out the [Calibration](guides/calibration.md)
