@@ -139,9 +139,9 @@ So how does that help?
   currently there are only the global defaults to fiddle with. Check out the [Calibration](guides/calibration.md)
   guide for instructions.
 
-## Troubleshooting
+# Troubleshooting
 
-### My device switches between Areas every few seconds
+## My device switches between Areas every few seconds
 
 - If your device is a "wearable" or otherwise attached to a mammal, the signal strength will tend to vary a lot,
   and receivers in different directions will get differing signals due to the body absorbing signals travelling
@@ -158,7 +158,7 @@ So how does that help?
     Hopefully this will mean much higher accuracy, since Bermuda can then make better choices about device locations
     under more challenging signal conditions.
 
-### My device switches between Areas occasionally, despite not moving
+## My device switches between Areas occasionally, despite not moving
 
 Measuring distance using RSSI is inherently noisy, so it's important to have reasonable expectations. However we
 typically find that Bermuda can do a reasonable job in most cases, and the simplistic area matching we have currently
