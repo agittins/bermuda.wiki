@@ -7,7 +7,7 @@ So, it can be quite helpful to take a methodical approach to troubleshooting iss
 
 ## Information Gathering
 
-The next few steps can be a bit intimidating, so feel free to skip to [[Device and Scanner Counts|#Device and Scanner counts]] below - if things look OK there you can be pretty sure your *general* setup is probably OK, and you'll only need to dig around in the esphome/ha layers if you have specific issues with particular devices.
+The next few steps can be a bit intimidating, so feel free to skip to [Device and Scanner counts](#device-and-scanner-counts) below - if things look OK there you can be pretty sure your *general* setup is probably OK, and you'll only need to dig around in the esphome/ha layers if you have specific issues with particular devices.
 
 ### Sniffing the Air
 
