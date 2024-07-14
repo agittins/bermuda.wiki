@@ -1,4 +1,29 @@
+Bermuda is quite simple conceptually ("Use signal strength and math to localise bluetooth devices") but for various reasons becomes a fairly complex beast by the time things are implemented. Some things that cause this are:
+- Homeassistant has very particular ways that it thinks about and does things, plus supports a legacy of previous ways it thought about and did things
+- The developer has half a life time (at most, hopefully) of *different* ways, and is new to HA and relatively new to python.
+- Each layer in the stack (physical bluetooth devices, esphome, linux, blueZ, python, HA, Bermuda) overloads the terminology of just about everything, making it really hard to accurately talk about things without adding clarification. For example, you have a physical bluetooth "device". The Bluetooth spec might call that a "coordinator" or "peripheral" instead. But HA *also* has things called co-ordinators, and things called devices, and it's neither of those. Internally, Bermuda calls things "device"s, but what it means by that is "a mac address, or an iBeacon UUID+major+minor, or an IRK (Private bluetooth device) key" etc. So it can get really confusing when talking about "devices" or "sensors" when troubleshooting.
+
+So, it can be quite helpful to take a methodical approach to troubleshooting issues so that you have clarity about what aspects or layers you are looking at, and where issues might be hiding.
+
 ## Information Gathering
+
+The next few steps can be a bit intimidating, so feel free to skip to [[Device and Scanner Counts|#Device and Scanner counts]] below - if things look OK there you can be pretty sure your *general* setup is probably OK, and you'll only need to dig around in the esphome/ha layers if you have specific issues with particular devices.
+
+### Sniffing the Air
+
+Mobile phone apps like NRFConnect can be *super* helpful, because they directly show you what a physical bluetooth device is sending out through the air, well before any of the complexities of a HA bluetooth stack come into play. It is available for both Android and iOS. This is usually about as close to the physical device you can get, short of doing some electronics.
+
+> If you can not find your physical device in an app like NRFConnect, then there is no way that HA or Bermuda is going to find it, either.
+
+### ESPHome
+
+You can use logging on the esphome device to see what it is seeing, but this is probably not really necessary in most cases, because the link between ESPHome and HA is pretty solid, in that if anything is getting through, you can be pretty sure that everything is getting through. Also, enabling logging on the esphome might actually alter the nature of the problem, since the device is already quite busy just doing bluetooth stuff, and adding logging as well can further stretch the system resources. Just make sure you have the recommended [[ESPHome settings|ESPHome Configurations]] and you'll typically be OK.
+
+### HomeAssistant
+
+- You can "Enable Debug Logging" on the `ESPHome` integration. This will cause the HA logs to include information about all of the bluetooth advertisements received from esphome bluetooth proxies. When you turn debug logging off, your browser will prompt you to save the generated logs. You could also watch the logs in realtime if you are able to ssh into your HA server (I use `docker logs --tail=80 -f homeassistant` which works if you are using HAOS or a typical docker setup).
+
+- If you have a local bluetooth adaptor installed, you should see the "Bluetooth" integration in "Settings", "Devices and Services". This integration has a "Download Diagnostics" option which includes a full dump of the received BLE advertisements, which is exactly the source that Bermuda uses for all of its work.
 
 ### Device and Scanner counts
 
@@ -26,6 +51,9 @@ Rather than simply replacing the MAC addresses with `xxxx` or similar, Bermuda a
 Screenshot:
 ![image](https://github.com/user-attachments/assets/4345ee30-88b3-4b92-83f4-f79bd43e407d)
 
+> Most of the information in the "Download Diagnostics" file is gathered from Bermuda's `dump_devices` service. You can access this data directly on your system by browsing to "Developer Tools", "Services" and choosing `bermuda.dump_devices` from the services list. This allows you to view the data directly without redactions.
+
+# Specific Common Issues
 
 ## Why do my bluetooth devices have only the address and no name?
 
