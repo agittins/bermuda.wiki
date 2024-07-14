@@ -1,3 +1,19 @@
+## Information Gathering
+
+### Download Diagnostics
+The diagnostics function gives you a json file containing specifics about how your Bermuda installation is configured, and also the current internal state of the integration (list of devices, their properties etc). The information is "redacted", meaning that all the MAC addresses are replaced with non-identifying names to guard your privacy. This is intended to make the file safe to post publicly online, but it may be worth looking through the file in case you have device names or other features that disclose information you do not wish to release.
+
+Rather than simply replacing the MAC addresses with stars, Bermuda assigns each address an identifier (like CONF_DEV_3) with which it replaces each occurance of that MAC. Bermuda also retains the first and last octet of the original MAC, so that it is not enough to uniquely identify it globally, but should give enough of a clue that you can match that identifier with a known device in your config.
+
+- Go to "Settings", "Devices and Services", "Bermuda"
+- Click the "meatballs" menu (3 dots arranged vertically)
+- Choose "Download Diagnostics"
+
+Screenshot:
+![image](https://github.com/user-attachments/assets/4345ee30-88b3-4b92-83f4-f79bd43e407d)
+
+
+
 ## Why do my bluetooth devices have only the address and no name?
 
 - You can simply rename your entities if you like.
