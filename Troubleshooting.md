@@ -1,17 +1,30 @@
 ## Information Gathering
 
-### Download Diagnostics
-The diagnostics function gives you a json file containing specifics about how your Bermuda installation is configured, and also the current internal state of the integration (list of devices, their properties etc). The information is "redacted", meaning that all the MAC addresses are replaced with non-identifying names to guard your privacy. This is intended to make the file safe to post publicly online, but it may be worth looking through the file in case you have device names or other features that disclose information you do not wish to release.
+### Device and Scanner counts
 
-Rather than simply replacing the MAC addresses with stars, Bermuda assigns each address an identifier (like CONF_DEV_3) with which it replaces each occurance of that MAC. Bermuda also retains the first and last octet of the original MAC, so that it is not enough to uniquely identify it globally, but should give enough of a clue that you can match that identifier with a known device in your config.
+In versions v0.6.8 and after (and `main` from July 12, 2024) Bermuda's configuration dialog will display how many scanners it can see, how many bluetooth devices it can see, and how many of those are "active", meaning they have timestamps less than `10 seconds` old. This can be helpful to know if your bluetooth backend is working properly.
 
 - Go to "Settings", "Devices and Services", "Bermuda"
-- Click the "meatballs" menu (3 dots arranged vertically)
+- Click `CONFIGURE`
+- Note the text at the top of the dialog
+- You can just close the dialog at that point, you don't need to go through the "Submit" steps.
+
+Screenshot:
+![image](https://github.com/user-attachments/assets/d80cfe65-0c18-4e8d-a860-324b0955e490)
+
+> If the device or scanner counts look off, Bermuda will give some hints as to what you can do about it. Generally, it will boil down to checking your HA bluetooth config, [[ESPHome Config|ESPHome-Configurations]] and [[Shelly bluetooth proxy settings|Shelly-Device-configuration]].
+
+### Download Diagnostics
+The diagnostics function (added to `main` July 12, 2024, present in versions >= v0.6.8) gives you a json file containing specifics about how your Bermuda installation is configured and also the current internal state of the integration (list of devices, their properties etc). The information is "redacted", meaning that all the MAC addresses are replaced with non-identifying names to guard your privacy. This is intended to make the file safe to post publicly online, but you are still advised to look through the file in case you have device names or other features that disclose information you would rather protect.
+
+Rather than simply replacing the MAC addresses with `xxxx` or similar, Bermuda assigns each address an identifier (like CONF_DEV_3) with which it replaces each occurrence of that MAC. Bermuda also retains the first and last octet of the original MAC, so that it is not enough to uniquely identify it globally, but should give enough of a clue that you can match that identifier with a known device in your config.
+
+- Go to "Settings", "Devices and Services", "Bermuda"
+- Click the "meatballs" menu (3 dots arranged vertically) next to the `CONFIGURE` button
 - Choose "Download Diagnostics"
 
 Screenshot:
 ![image](https://github.com/user-attachments/assets/4345ee30-88b3-4b92-83f4-f79bd43e407d)
-
 
 
 ## Why do my bluetooth devices have only the address and no name?
