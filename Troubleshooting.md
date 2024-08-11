@@ -7,6 +7,12 @@ So, it can be quite helpful to take a methodical approach to troubleshooting iss
 
 ## Information Gathering
 
+Bermuda tries to find as much info for you as it can. The first page of the `CONFIGURATION` flow will give you some quick diagnostics. Go to "Settings", "Devices and Services", "Bermuda" then "CONFIGURE". You should see something like this:
+
+![image](https://github.com/user-attachments/assets/90ccbc2b-1c10-4897-8306-7608e6d61698)
+
+Actually, hopefully you'll not see any skull-and-crossbones! This page tells you how many bluetooth devices Bermuda can see, and how many "proxies" or "scanners" you have set up in HA. It will also let you know when the last advertisement was received from each scanner, so you can tell if some or all of them are actively reporting data. In the example above we can see that 12 out of 24 devices appear active (this is good - as long as "some" appear active, that's good, and the inactive ones are possibly old addresses no longer being used, or devices that have appeared but since gone out of range, etc. The number of active and present scanner devices should be equal - there's no *good* reason for a scanner to not be active. The table shows that the Prox-test scanner in this case has not reported any bluetooth advertisements for 41 seconds! This number should be between 0 and 3 seconds. If all scanners have that (and will therefore have check-marks) then your proxy->HA->Bermuda setup looks OK.
+
 The next few steps can be a bit intimidating, so feel free to skip to [Device and Scanner counts](#device-and-scanner-counts) below - if things look OK there you can be pretty sure your *general* setup is probably OK, and you'll only need to dig around in the esphome/ha layers if you have specific issues with particular devices.
 
 ### Sniffing the Air
