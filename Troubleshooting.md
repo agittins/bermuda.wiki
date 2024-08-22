@@ -90,6 +90,7 @@ Screenshot:
 
 
 ## My device switches between Areas every few seconds
+![image](https://github.com/user-attachments/assets/1c645e49-79dd-411e-88a4-53b99aa8c39e)
 
 - If your device is a "wearable" or otherwise attached to a mammal, the signal strength will tend to vary a lot,
   and receivers in different directions will get differing signals due to the body absorbing signals travelling
