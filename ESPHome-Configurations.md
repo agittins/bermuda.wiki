@@ -1,3 +1,18 @@
+## Compatibility of ESP32 Chips
+|Chip  | Compat  | Notes |
+|------|---------|-------|
+|ESP32 | Good    | Original esp32 chip, such as the ESP-WROOM-32 etc. BT4.2 |
+|ESP32-S2 | NO   | Has no Bluetooth, single core. |
+|ESP32-S3 | Good? | BT5, Dual-core. No integrated Ethernet MAC |
+|ESP32-C2 | ??    | Single-core RISC-V |
+|ESP32-C3 | Good? | Single core RISC-V, BT5 |
+|ESP32-C6 | ??    | Dual-core RISC-V, BT5.3, Thread, Zigbee |
+|ESP32-H2 | ??    | Single-core RISC-V, BT5.3, NO WIFI |
+|ESP32-C5 | ??    | Single-core RISC-V, BT5, WIFI6 (2.4GHz + 5GHz) |
+|ESP32-P4 | NO    | Triple-core RISC-V, NO WIFI OR BT |
+
+* Please let me know if you have first-hand experience of bluetooth-proxy working on any of the above where I don't have "Good" noted. The "??" entries don't mean "it doesn't work well" it literally means that I, personally, aren't sure - probably because I've been too lazy to check properly. Corrections welcomed!
+
 ## General configuration
 
 - Use the `esp-idf` framework, as the `arduino` framework is less memory-efficient and doesn't seem to perform as well.
