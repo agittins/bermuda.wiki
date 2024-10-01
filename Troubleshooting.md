@@ -89,7 +89,8 @@ Screenshot:
   take a minute or so for the system to collect the names of the devices it sees.
 
 
-## My device switches between Areas when it shouldn't
+## My device bounces between Areas
+<a id="#my-device-switches-between-areas-every-few-seconds"></a>
 ![image](https://github.com/user-attachments/assets/1c645e49-79dd-411e-88a4-53b99aa8c39e)
 
 ### Causes
@@ -114,13 +115,15 @@ Solutions / work-arounds (depending on the root causes) include:
 - Throw more proxies at the problem. Multiple proxies in one area increase the chances of a timely update to
   "win" that area. You effectively multiply the update rate, and also improve the chances of at least one proxy
   "hearing" an advert, even if the signal is blocked from the other proxies, or they don't happen to be "listening"
-  at that instant. D1mini32 boards can usually be found on Aliexpress under AU$6 delivered, and old phone chargers
-  make great power supplies. If you have shelly light switches in the walls, make sure they are all chipping in!
+  at that instant. If you have shelly light switches in the walls, make sure they are all configured to act as
+  proxies, the extra functionality is free! The most affordable proxies I'm aware of are D1mini32 boards from
+  AliExpress.
 - Improve your proxy's firmware settings. See the notes in the Configuration pages.
 - If you are using **Shelly** devices, it's possible that you have a non-standard BLE script installed, or perhaps
   multiple BLE scripts installed on the device. Use the latest firmware, and only install the BLE script that comes
   bundled with the HA Shelly integration - it will automatically install it for you when you configure either Passive
-  or Active Bluetooth Scanning.
+  or Active Bluetooth Scanning. You could [flash esphome on to your Shelly devices](https://devices.esphome.io/)
+  instead - you will get better proxy performance but (presumably?) lose official support.
 - Check that your wifi network is performing well and fix any issues. The wifi network is how the advertisements
   get from your proxy back to Home Assistant.
 - Increase distances between proxies. If you have two adjacent rooms, avoid putting the proxies on either side of
