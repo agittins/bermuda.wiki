@@ -89,36 +89,44 @@ Screenshot:
   take a minute or so for the system to collect the names of the devices it sees.
 
 
-## My device switches between Areas every few seconds
+## My device switches between Areas when it shouldn't
 ![image](https://github.com/user-attachments/assets/1c645e49-79dd-411e-88a4-53b99aa8c39e)
 
+### Causes
+A device flipping, bouncing or wandering between areas is a common issue and can be due to several factors:
+
+- Using rssi to measure distances is simply noisy and inaccurate, so we'll always have this issue to some degree.
+- Proxies not reporting advertisements regularly. This will cause more distant proxies to "win" the area between
+  updates. This is the most likely cause if the bouncing is persistent and rapid (2 to 30 seconds, say). Any proxy
+  sending updates more than 5 seconds apart is going to cause substandard performance.
+  You can check the `hist_interval` data in the "download diagnostics" or the action (aka service) response of
+  `bermuda.dump_devices` to see if this is the cause for you. A nearby device should show intervals up to 
+  perhaps 6 - 10 seconds, but hopefully much shorter.
 - If your device is a "wearable" or otherwise attached to a mammal, the signal strength will tend to vary a lot,
   and receivers in different directions will get differing signals due to the body absorbing signals travelling
-  through it (some signal will usually still arrive, but possibly via reflections instead of directly).
-  This makes it difficult/impossible to tell which receiver is physically closer to the device on signal strength
-  alone. There are a few workarounds you can try:
-  - More distance between proxies. If you have two adjacent rooms, avoid putting the proxies on either side of the common
-    wall. Instead, move one or both so that they have more separation, giving them a better chance to distinguish the
-    signal strength.
-  - Add a second (or third!) proxy in the same area. When one proxy is blocked by a body, the other one might get
-    a stronger signal. Obviously this is not ideal financially, but it can make a significant difference.
-  - Wait for [trilateration](https://github.com/agittins/bermuda/issues/21) (but still keep deploying proxies in
-    the meantime!). Trilateration will use the signals from *all* proxies to decide which Area a device is in.
-    Hopefully this will mean much higher accuracy, since Bermuda can then make better choices about device locations
-    under more challenging signal conditions.
+  through it (some signal will usually still arrive, but possibly via reflections instead of directly, and at
+  much reduced strength - which means a longer apparent distance).
 
-## My device switches between Areas occasionally, despite not moving
+### Solutions
 
-Measuring distance using RSSI is inherently noisy, so it's important to have reasonable expectations. However we
-typically find that Bermuda can do a reasonable job in most cases, and the simplistic area matching we have currently
-(prior to having [trilateration](https://github.com/agittins/bermuda/issues/21) support) should be fairly stable.
+Solutions / work-arounds (depending on the root causes) include:
 
-That said, it's possible that your proxy is rebooting, crashing or dropping off the network:
-
-- If you are using **esphome** proxies,
-  you might have your `window` and `interval` timings set too close to each other, or they might be too long or too
-  short.
+- Throw more proxies at the problem. Multiple proxies in one area increase the chances of a timely update to
+  "win" that area. You effectively multiply the update rate, and also improve the chances of at least one proxy
+  "hearing" an advert, even if the signal is blocked from the other proxies, or they don't happen to be "listening"
+  at that instant. D1mini32 boards can usually be found on Aliexpress under AU$6 delivered, and old phone chargers
+  make great power supplies. If you have shelly light switches in the walls, make sure they are all chipping in!
+- Improve your proxy's firmware settings. See the notes in the Configuration pages.
 - If you are using **Shelly** devices, it's possible that you have a non-standard BLE script installed, or perhaps
   multiple BLE scripts installed on the device. Use the latest firmware, and only install the BLE script that comes
   bundled with the HA Shelly integration - it will automatically install it for you when you configure either Passive
   or Active Bluetooth Scanning.
+- Check that your wifi network is performing well and fix any issues. The wifi network is how the advertisements
+  get from your proxy back to Home Assistant.
+- Increase distances between proxies. If you have two adjacent rooms, avoid putting the proxies on either side of
+  the common wall. Instead, move one or both so that they have more separation, giving them a better chance to
+  get clearly different signal strength readings.
+- Wait for [trilateration](https://github.com/agittins/bermuda/issues/21) (but still keep deploying proxies in
+  the meantime!). Trilateration will use the signals from *all* proxies to decide which Area a device is in.
+  Hopefully this will mean much higher accuracy, since Bermuda can then make better choices about device locations
+  under more challenging signal conditions.
