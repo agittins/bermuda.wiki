@@ -111,7 +111,13 @@ A device flipping, bouncing or wandering between areas is a common issue and can
 ### Solutions
 
 Solutions / work-arounds (depending on the root causes) include:
-
+- For some automations it might make sense to have them only trigger when an area changes "for" at least a
+  given duration. This can help prevent unwanted triggers into (or out of) areas when you don't need the
+  response to be immediate. For example we typically want lights to react immediately and the "cost" of
+  a false positive is typically "low", but if you want to automate a heater or turning on a HVAC zone, it
+  makes sense to wait a bit before "committing" to it.
+- Other automations might benefit from combining Bermuda sensors with other sensors. This is where the real
+  power of Home Assistant really comes to bear, so it's worth exploring your options here.
 - Throw more proxies at the problem. Multiple proxies in one area increase the chances of a timely update to
   "win" that area. You effectively multiply the update rate, and also improve the chances of at least one proxy
   "hearing" an advert, even if the signal is blocked from the other proxies, or they don't happen to be "listening"
