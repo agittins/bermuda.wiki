@@ -55,7 +55,8 @@ Described in the [Private BLE Device setup docs](https://www.home-assistant.io/i
 [Use debug logging in Android, plus wireshark](https://github.com/ESPresense/ESPresense/discussions/1247#discussioncomment-10065597). This captures the negotiation on an Android phone while you pair to another device. After saving the debug logs to a PC, you can use Wireshark to analyse the traffic, and identify the IRKs for both devices in the connection. Ignore the bits about ESPresence, you only need up to the Wireshark steps to capture the information.
   - Pros: Should work with any Android and any device the Android can pair with
   - Cons: Pretty complicated. Requires a PC, the Android Debugging SDK and Wireshark. Probably not worth it if you're not already somewhat familiar with those tools, but then, anything can be a learning opportunity!
-- Copy the keys from an existing (or new) [ESPresence](https://espresense.com/beacons/apple) installation.
+
+#### Copy the keys from an existing (or new) [ESPresence](https://espresense.com/beacons/apple) installation.
   - Pros: Easy if you are migrating from an existing espresence setup
   - Cons: Probably a lot of work compared to the other options if you're starting from scratch.
 
