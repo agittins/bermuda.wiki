@@ -36,29 +36,7 @@ When adding devices in the configuration, the better-recognised forms are listed
 
 This is the single most reliable way of detecting phones and fancy watches. The IRK is used by the [Private BLE Device](https://www.home-assistant.io/integrations/private_ble_device/) integration (part of HA core) to resolve the random MAC address being used by the device. The trick here is you need to find the "IRK" or "key" to use.
 
-I plan to create an *easy* way to get the IRK of devices, but in the meantime, here are the various methods that I'm aware of, and what they work for:
-
-#### FryeFryeFrye Firmware
-
-https://github.com/fryefryefrye/Decoding-Random-Bluetooth-Address offers firmware that you can flash to an ESP32 device. It will create a BLE controller that you can connect to. When you do so, it will emit the IRK via the serial port. This works for iPhone, Android and likely anything else. The IRK it gives you should be pasted directly into `Private BLE Device`'s key field. There is [a step-by-step guide to using this process here](https://community.home-assistant.io/t/guide-getting-the-irk-for-iphone-and-apple-watch-without-macos-maybe-also-other-devices/623694), and might be a great place to ask if you run into difficulties.
-  - Pros: Works on iPhone, Android, probably others. A [guide](https://community.home-assistant.io/t/guide-getting-the-irk-for-iphone-and-apple-watch-without-macos-maybe-also-other-devices/623694) exists.
-  - Cons: Requires flashing an esp32 for just this purpose, requires connecting via serial to monitor for the IRK once paired (this is easy if you are using the Arduino IDE).
-
-#### Macbook Keychain
-
-Described in the [Private BLE Device setup docs](https://www.home-assistant.io/integrations/private_ble_device/#getting-your-identity-resolving-key-irk). I suspect (but am not sure) that this *might* work for *any* device paired with the macbook, including Androids. But I have not tested that.
-  - Pros: relatively easy, if you have a macbook. Works with iPhone, Apple Watch, maybe more.
-  - Cons: relatively impossible, if you do not have a macbook
-
-#### Android debugging logs
-
-[Use debug logging in Android, plus wireshark](https://github.com/ESPresense/ESPresense/discussions/1247#discussioncomment-10065597). This captures the negotiation on an Android phone while you pair to another device. After saving the debug logs to a PC, you can use Wireshark to analyse the traffic, and identify the IRKs for both devices in the connection. Ignore the bits about ESPresence, you only need up to the Wireshark steps to capture the information.
-  - Pros: Should work with any Android and any device the Android can pair with
-  - Cons: Pretty complicated. Requires a PC, the Android Debugging SDK and Wireshark. Probably not worth it if you're not already somewhat familiar with those tools, but then, anything can be a learning opportunity!
-
-#### Copy the keys from an existing (or new) [ESPresence](https://espresense.com/beacons/apple) installation.
-  - Pros: Easy if you are migrating from an existing espresence setup
-  - Cons: Probably a lot of work compared to the other options if you're starting from scratch.
+The known ways to find the IRK are documented at https://github.com/agittins/bermuda/wiki/How-to-get-the-IRK-(Identity-Resolving-Keys)-for-iOS,-Android-etc
 
 ### Devices acting as iBeacon devices
 
