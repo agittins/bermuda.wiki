@@ -1,5 +1,7 @@
 Shelly devices (Gen2 and later) support acting as bluetooth proxies for HA. This means if you already have Shelly switches etc installed, you can get BLE location tracking essentially for free!
 
+- Make sure you update your Shelly device to the latest firmware. At least one person has reported their 1Plus had to be updated to 1.4.4 before it started to work properly.
+
 ## Setup
 
 [From John Munro's experience](https://community.home-assistant.io/t/bermuda-bluetooth-ble-room-presence-and-tracking-custom-integration/625780/84?u=agittins) the configuration is pretty simple:
