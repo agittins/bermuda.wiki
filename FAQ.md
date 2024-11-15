@@ -2,26 +2,27 @@
 
 ## Can I track my Phone or Watch?
 
-- Yes! Both Android and iOS devices (iPhone, iPad) are supported. iWatch and Samsung
-  watches are also reported as working.
+- Yes! Both Android and iOS devices (iPhone, iPad) are supported.
+  iWatch and Samsung watches are also reported as working.
   The key is to configure the built-in [Private BLE Device](https://www.home-assistant.io/integrations/private_ble_device/)
-  core integration. Once you have a device paired with Private BLE it should
-  automatically appear in Bermuda. Apple devices are *usually* pretty chatty,
-  so at that point they should be trackable, but sometimes they can go quiet
-  during power saving or other events. For Androids you might need to configure
-  the iBeacon transmitter in the HA Companion app.
+  core integration.
+  Once you have a device paired with Private BLE it should automatically appear in Bermuda.
+  - Apple devices are *usually* pretty chatty,
+    so at that point they should be trackable, but sometimes they can go quiet
+    during power saving or other events.
+  - For Androids you might need to configure
+    the iBeacon transmitter in the HA Companion app.
 
 ## What about iBeacons?
 
-Yes! iBeacons are natively supported by Bermuda. You do not need to install
-the core iBeacon integration.
+Yes! iBeacons are natively supported by Bermuda.
+You do not need to install the core iBeacon integration.
 
-- Bermuda's iBeacon support is rather simplistic and opinionated, somewhat
-  reflecting the author.
+- Bermuda's iBeacon support is rather simplistic and opinionated, a bit like the author.
   - To create a sensor for iBeacons, choose them in the `Configure` dialog where
     you can pick them from a drop-down, searchable list. iBeacons will appear
     near the top of the list.
-  - You'll probably want to rename the device and sensors to something sensible.
+  - After Bermuda creates the device and sensors, rename them to something sensible.
   - Bermuda considers every UUID/Major/Minor version to uniquely identify a given
     iBeacon. That means the MAC address can change, or you can have multiple beacons
     transmitting the same uuid/major/minor and they'll all be one single device - but
