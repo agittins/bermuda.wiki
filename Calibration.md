@@ -13,7 +13,7 @@ Some things that calibration can help with:
 
 Enough parenting from me though... how to calibrate:
 
-# Step 1 - Global Settings
+# Calibration 1: Global Settings
 
 The idea here is to decide on what your "most common" configuration looks like, and set your initial global calibration up to suit that.
 Say if you have mostly Shelly devices, and a lot of Xiaomi BLE thermometers, and a smattering of other miscellaneous devices, then I'd suggest
