@@ -116,8 +116,14 @@ So how does that help?
 ## How do the settings work?
  See [Settings](Settings.md) for the explanation of each setting in detail.
 
-## How do I choose values for Attenuation and Ref_Power?
+## How do I choose values for Attenuation and Ref_Power (calibration)?
 
 - Soon you'll be able to set this per-device to account for variations in circuits, antennas and cases, but
   currently there are only the global defaults to fiddle with. Check out the
   [Calibration Guide](guides/calibration.md) for instructions.
+
+## How can I automate on an area being occupied or empty?
+
+Bermuda doesn't support this natively as there's no clean way to do it, but the short answer is to use Labels on your tracked devices, and templates to count how many devices with that label are in that area. See https://github.com/agittins/bermuda/issues/203 for an example and discussion.
+
+Another option may be [magic_areas](https://github.com/jseidl/hass-magic_areas) as there is [a rumour that support might be forthcoming](https://github.com/agittins/bermuda/issues/393#issuecomment-2486085091) (to be confirmed!)
