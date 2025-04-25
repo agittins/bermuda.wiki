@@ -13,9 +13,17 @@
 
 * Please let me know if you have first-hand experience of bluetooth-proxy working on any of the above where I don't have "Good" noted. The "??" entries don't mean "it doesn't work well" it literally means that I, personally, aren't sure - probably because I've been too lazy to check properly. Corrections welcomed!
 
+## What should I buy?
+
+I dunno. Currently (still in 2025) I tend to buy cheap clones of the Wemos, named D1mini32. These have a "classic" esp32 chip (so dual-core) and a printed on-board antenna (so not the little "chip" antennas, which is good, but also without an external antenna connector, which is less good). They seem to go for around AU$4 on AliExpress, which I've been fairly happy with. I'm highly cost-motivated though!
+
+Ethernet-equipped ESP32 boards may be attractive to you, depending on your cost sensitivity and whether you might already have PoE equipment. At nearly 8 times the cost of a standalone ESP32 board however, for the options I've seen I expect you would get *FAR* better Bermuda performance by throwing a few more WiFi versions into the mix, at less cost. Two radios independently spending 93% of their time listening beats one radio spending 98% of its time listening.
+
 ## General configuration
 
-- Use the `esp-idf` framework, as the `arduino` framework is less memory-efficient and doesn't seem to perform as well.
+- Bluetooth proxying is a significant amount of work for an ESP32. Adding more jobs like Audio or Camera processing will likely have disappointing results. Trying to do so won't brick your device, it may just be very unstable (crash a lot, drop lots of adverts) or it could get completely stuck boot-looping. If it's particularly unstable (or doesn't boot at all) you'll simply need to re-flash using a USB cable - after paring back your config a bit.
+
+- Use the `esp-idf` framework, as the `arduino` framework is less memory-efficient and doesn't perform as well at bluetooth proxying.
 
 ```yaml
 esp32:
@@ -23,6 +31,8 @@ esp32:
   framework:
     type: esp-idf
 ```
+
+- Make sure you have **flashed using USB at least once since Nov 2023**. This is because there are ESPHome flash partition changes that can't be applied by OTA (Over The Air) updates, and they improve bluetooth performance (nvs caching of GATT data, probably other stuff). Subsequent updates can be done OTA just fine.
 
 - I turn off serial logging because I think it uses more memory and cpu time. I don't know if that's entirely true or not. With this setting you still get debug logging via wireless connection.
 
@@ -36,7 +46,7 @@ logger:
 
 ## BLE Tracker settings
 
-The default ESPHome setup works "ok" but it is fairly conservative with the advert listening, which works for most use-cases but we want the esp32 to be hearing every possible advert.
+The default ESPHome setup works well for general device discovery and outbound connections, but it is fairly conservative with the advert listening, which works for most use-cases but we want the esp32 to be hearing every possible advert.
 
 The default setup listens for advertisements for 30ms every 320ms. This means that for 90% of the time, it isn't receiving adverts!
 
@@ -58,6 +68,8 @@ Other interval/window timings to try are `1000/900`. You can experiment with the
 - A BLE device will typically send an advertisement on each of the three advertising channels, in rapid succession, wait for its own interval time, then repeat.
 - setting `active: False` might give better performance, I am not sure. The downside with active mode is that the esp will be spending *some* of its time sending requests to devices to discover their names. This might impact receive performance, I am not sure. The up-side of active mode is that you are more likely to get the name of devices showing up in Bermuda when configuring things, but this isn't hugely useful since you can simply name your entities however you like anyway.
 - If, and *ONLY IF* you have an esp32 connected via Ethernet, you could use interval/window timings of 1:1 (so, `1000` and `1000`, say).
+
+- ESPHome 2025.04 brings some new options, `max_connections` on `esp32_ble_tracker` and `connection_slots` on the `bluetooth_proxy` component. I haven't tested these parameters' effects on advert scanning for Bermuda, but I expect that increasing these beyond their default values *may possibly* have negative effects for advert scanning. At ~1KB of ram per slot it would reduce the amount available for other processing. If you need more connections for your controlled devices though, give it a go! At worst, you might just find that you'll need to throw another proxy into that location to handle the extra duties (and you could choose to turn `bluetooth_proxy`'s `active` mode on for only one of them, so the other will always be available for doing advert scans).
 
 ## ESP32-C3 Modules
 
