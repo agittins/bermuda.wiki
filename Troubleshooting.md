@@ -65,13 +65,14 @@ Screenshot:
 
 Most wearables and many other bluetooth devices are configured to only advertise when they don't have an active connection.
 This means that once a device (like your phone) connects to them, they stop advertising and Bermuda can't see them any more,
-so they go to `Unknown` shortly thereafter.
+so they go to `Unknown` shortly thereafter. FitBits are known to exhibit this even if they are removed from the phone's list
+of Bluetooth "Saved Devices".
 
 - You could configure your phone to not automatically connect to the device, and only connect/sync manually
 - Some devices (like a WearOS watch) could run another app that keeps advertising (like the HA companion app)
-- For FitBit devices, you can remove the "Communicate with nearby devices" permission from the FitBit app, which should stop
-  the app from automatically syncing with the device. You can then manually sync as required. This may apply to other apps
-  as well.
+- For FitBit devices, you can disallow the “Nearby devices permission” from the FitBit app, which should stop
+  the app from automatically syncing with the device. You can then manually sync as required. This may apply to
+  other apps / devices as well.
 
 ## Why do my bluetooth devices have only the address and no name?
 
