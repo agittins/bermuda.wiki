@@ -113,6 +113,9 @@ So how does that help?
 
 # Configuration
 
+## Where should I put my proxies for the most reliable detection?
+See this guide in the cookbook for a full run-down on proxy orientation and placement: https://github.com/agittins/bermuda/discussions/555
+
 ## How do the settings work?
  See [Settings](Settings.md) for the explanation of each setting in detail.
 
