@@ -30,7 +30,7 @@ Ultimately, it is planned that Bermuda will give you a "map" of your house, and 
 ## What do I need?
 
 - Software:
-  - Home Assistant, at least 2023.8, but tracking the latest release or so is *strongly* recommended.
+  - Home Assistant, at least [![HomeAssistant Minimum Version][haminverbadge]][haminver], but tracking the latest release or so is *strongly* recommended.
   - Bermuda, naturally
   - To track devices using IRK (randomised MAC address adverts) like Android and iOS, the [Private BLE Device](https://www.home-assistant.io/integrations/private_ble_device/) core component, which comes as a part of Home Assistant.
 - Hardware:
@@ -103,3 +103,7 @@ proxies and devices can be visually expressed. This assumes that we can (with so
 compute the layout with trilateration. That is, by measuring the distances between devices and scanners it
 is hoped to approximate a solution for the entire "network" of devices. This won't be lidar-level accurate,
 but it might mean you'd only need proxies in every second room, say.
+
+---
+[haminver]: https://github.com/agittins/bermuda/commits/main/hacs.json
+[haminverbadge]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Fagittins%2Fbermuda%2Fraw%2Fmain%2Fhacs.json&query=%24.homeassistant&label=
