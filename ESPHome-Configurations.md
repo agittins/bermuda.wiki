@@ -6,7 +6,7 @@
 |ESP32-S3 | Good? | BT5, Dual-core. No integrated Ethernet MAC |
 |ESP32-C2 | ??    | Single-core RISC-V |
 |ESP32-C3 | Good, see below | Single core RISC-V, BT5 |
-|ESP32-C6 | ??    | Dual-core RISC-V, BT5.3, Thread, Zigbee |
+|ESP32-C6 | [Experimental - see discussion](https://github.com/agittins/bermuda/discussions/572)    | One 160MHz core, one 20MHz co-pro. Both RISC-V, BT5.3, Thread, Zigbee |
 |ESP32-H2 | ??    | Single-core RISC-V, BT5.3, NO WIFI |
 |ESP32-C5 | ??    | Single-core RISC-V, BT5, WIFI6 (2.4GHz + 5GHz) |
 |ESP32-P4 | NO    | Triple-core RISC-V, NO WIFI OR BT |
