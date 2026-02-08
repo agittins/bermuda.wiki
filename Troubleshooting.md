@@ -152,3 +152,14 @@ Solutions / work-arounds (depending on the root causes) include:
   the meantime!). Trilateration will use the signals from *all* proxies to decide which Area a device is in.
   Hopefully this will mean much higher accuracy, since Bermuda can then make better choices about device locations
   under more challenging signal conditions.
+
+## My proxy stops sending updates and has to be rebooted
+
+If the proxy appears otherwise to be working fine, but is no longer sending bluetooth advertisements back to HA, it could be related to what appears to be an issue introduced in ESP-IDF v5.5.2 which is the default for esphome 2026.1 releases. See https://github.com/esphome/esphome/issues/13560 for more info, and in the meantime you can try a workaround with:
+
+```
+esp32:
+  framework:
+    type: esp-idf
+    version: 5.5.1
+```
