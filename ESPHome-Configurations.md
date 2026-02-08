@@ -3,7 +3,7 @@
 |------|---------|-------|
 |ESP32 | Good    | Original esp32 chip, such as the ESP-WROOM-32 etc. BT4.2 |
 |ESP32-S2 | NO   | Has no Bluetooth, single core. |
-|ESP32-S3 | Good? | BT5, Dual-core. No integrated Ethernet MAC |
+|ESP32-S3 | Good | BT5, Dual-core. No integrated Ethernet MAC |
 |ESP32-C2 | ??    | Single-core RISC-V |
 |ESP32-C3 | Good, see below | Single core RISC-V, BT5 |
 |ESP32-C6 | [Experimental - see discussion](https://github.com/agittins/bermuda/discussions/572)    | One 160MHz core, one 20MHz co-pro. Both RISC-V, BT5.3, Thread, Zigbee |
@@ -27,7 +27,7 @@ Ethernet-equipped ESP32 boards may be attractive to you, depending on your cost 
 
 ```yaml
 esp32:
-  board: wemos_d1_mini32  # Make sure you choose *your* board here!
+  variant: esp32  # Make sure you choose *your* esp type here (eg: esp32c3, esp32s3 etc)
   framework:
     type: esp-idf
 ```
@@ -41,8 +41,6 @@ logger:
   baud_rate: 0  # disable serial uart logging
   #level: VERBOSE
 ```
-
-- Try flashing your proxy via USB or Serial just once. This is because esphome changed the flash format/layout not too long ago in order to improve the Bluetooth performance and stability, but esphome will only apply that change when the board is flashed via USB or Serial - it won't do it when flashing OTA. (todo: find version where flash partition layout changed - early 2024?)
 
 ## BLE Tracker settings
 
@@ -79,12 +77,12 @@ The C3 variant of the ESP32 has a single cpu, rather than two cores per the othe
 
 A solid config for C3 devices is provided below. Thanks to @grigi's [report](https://github.com/agittins/bermuda/issues/299) for pulling this together and providing additional testing. Particularly important are the `esp32`, `api` and `scan_paramaters` parts.
 
-The suggested ESP32-C3 config:
+The currently suggested ESP32-C3 config:
 ```yaml
 esp32:
-  board: esp32-c3-devkitm-1  # Feel free to use a more specific board if that's what you have
+  variant: esp32c3
   framework:
-    type: esp-idf  # This is important: the default "arduino" framework does not perform well.
+    type: esp-idf  # This is important: the "arduino" framework does not perform well.
     sdkconfig_options:
       # @grigi found in testing that these options resulted in better responsiveness.
       # BLE 4.2 is supported by ALL ESP32 boards that have bluetooth, the original and derivatives.
@@ -99,6 +97,7 @@ logger:
 
 ota:
   platform: esphome
+  password: !secret ota_password
 
 api:
 
