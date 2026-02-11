@@ -153,6 +153,14 @@ Solutions / work-arounds (depending on the root causes) include:
   Hopefully this will mean much higher accuracy, since Bermuda can then make better choices about device locations
   under more challenging signal conditions.
 
+## One of my proxies is stuck on the wrong area, changing the area for the proxy doesn't work.
+
+Check the area assignment for *both* the esphome (or Shelly etc) device *and* the device created in the Bluetooth integration. 
+
+Current versions of Home Assistant now create two "devices" in HA for each proxy. One is in the source integration (eg `esphome` or `shelly`) while the other, new device entry is in the `bluetooth` integration. **This means there are two possible places to define an area for a proxy**.
+
+Bermuda will give priority to the area defined in the Bluetooth device entry, and fall back to the source device's area if none is defined. This allows a proxy to be detecting BLE targets in one area even if it's other entities (like switches etc) are controlling different areas - but it does make this part of the config confusing and surprising 🫠
+
 ## My proxy stops sending updates and has to be rebooted
 
 If the proxy appears otherwise to be working fine, but is no longer sending bluetooth advertisements back to HA, it could be related to what appears to be an issue introduced in ESP-IDF v5.5.2 which is the default for esphome 2026.1 releases. See https://github.com/esphome/esphome/issues/13560 for more info, and in the meantime you can try a workaround with:
