@@ -56,8 +56,8 @@ This is worth experimenting with, but my current suggestion is to use the follow
 esp32_ble_tracker:
   scan_parameters:
     active: True # Whether to send scan-request packets to devices to gather more info (like devicename)
-    interval: 320ms # suggested 211ms # default 320ms
-    window:   300ms # suggested 120ms # default 30ms
+    interval: 320ms # default 320ms
+    window:   300ms # default 30ms
 ```
 
 Other interval/window timings to try are `1000/900`. You can experiment with these, but bear in mind:
